@@ -10,7 +10,10 @@ export async function initDice(): Promise<boolean> {
   if (failed || box) return ready
   try {
     box = new DiceBox('#dice-overlay', {
-      assetPath: import.meta.env.BASE_URL + 'assets/dice-box/',
+      // dice-box fetches WASM/textures from inside a worker, where a relative path
+      // resolves against the origin root, not the page. Resolve to an absolute path
+      // ('/Vowbound/assets/dice-box/' on GitHub Pages, '/assets/dice-box/' at a root)
+      assetPath: new URL(import.meta.env.BASE_URL + 'assets/dice-box/', document.baseURI).pathname,
       scale: 7, gravity: 1.5, throwForce: 6, spinForce: 5,
       lightIntensity: 0.9,
       themeColor: '#c46f33',
