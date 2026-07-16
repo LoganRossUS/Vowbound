@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  // relative base: works served from a domain root OR a subpath (GitHub Pages project sites)
+  base: './',
   plugins: [
     react(),
     VitePWA({

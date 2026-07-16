@@ -26,7 +26,7 @@ export default function MapPane() {
   if (!mapState) return null
 
   const activeMap = maps.find(m => `custom:${m.id}` === mapState.activeMapId)
-  const bgUrl = activeMap ? activeMap.dataUrl : '/assets/map/ironlands.jpg'
+  const bgUrl = activeMap ? activeMap.dataUrl : import.meta.env.BASE_URL + 'assets/map/ironlands.jpg'
   const sel = mapState.tokens.find(t => t.id === selected) ?? null
 
   const upload = async (f: File | undefined) => {

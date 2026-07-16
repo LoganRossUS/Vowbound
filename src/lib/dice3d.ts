@@ -10,7 +10,7 @@ export async function initDice(): Promise<boolean> {
   if (failed || box) return ready
   try {
     box = new DiceBox('#dice-overlay', {
-      assetPath: '/assets/dice-box/',
+      assetPath: import.meta.env.BASE_URL + 'assets/dice-box/',
       scale: 7, gravity: 1.5, throwForce: 6, spinForce: 5,
       lightIntensity: 0.9,
       themeColor: '#c46f33',

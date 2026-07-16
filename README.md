@@ -13,6 +13,8 @@ python3 -m http.server 8080
 
 Then open http://localhost:8080.
 
+**GitHub Pages / any static host**: publish the CONTENTS of dist/ (not the repo root — the root index.html is the dev entry and renders blank). For GitHub Pages: either copy dist/ to a docs/ folder and point Pages at main /docs, or push dist/ to a gh-pages branch. The build uses relative paths, so it works at a domain root or a project subpath (username.github.io/repo/) without config changes.
+
 Notes:
 - PWA install (and the microphone) require localhost or HTTPS. Plain http on a LAN IP will work as a website but won't install or get mic access.
 - 3D physics dice need WebGL. If init fails, rolls fall back to instant results automatically. You can also turn 3D dice off, or use fast mode, in Settings.
